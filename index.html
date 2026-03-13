@@ -3,435 +3,363 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>锡林郭勒盟绿色智算中心 - 深度商业可行性分析报告</title>
-    <!-- Tailwind CSS -->
+    <title>锡盟“源网荷储一体化”绿色算力枢纽 - 市场推介</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
-    <!-- Chosen Palette: Midnight Navy (Stability), Alpine White (Cleanliness), Emerald (Sustainability) -->
-    <!-- Application Structure Plan: 
-         1. 宏观态势 (Macro Context): 对齐国家“东数西算”与内蒙古枢纽节点定位。
-         2. 区位优势深度建模 (Geographical Modeling): 针对锡盟温度、风光资源的量化展示。
-         3. 个人背书 (Proposer's Profile): 强化字节跳动7年高研+计算机硕士的专业护城河。
-         4. 建设方案 (Technical Solution): 涵盖 GPU 选型、液冷技术、微电网调度。
-         5. 财务与社会效益 (ROI & Social Impact): 预测产值、税收及就业。
-         6. 风险防控 (Risk Management): 应对绿电波动与算力市场波动的方案。
-         采用多维交互面板，通过 Chart.js 实时渲染多组对比数据。 -->
-    <!-- Visualization & Content Choices: 
-         - Multi-Line Chart: 24小时绿电波动与算力负载匹配。
-         - Horizontal Bar: 全国主要算力节点综合成本指数对比。
-         - Comparison Table: 传统 IDC 模式 vs. 智算工厂模式。
-         - Interactive Roadmap: 项目三期规划。
-         NO SVG graphics used. NO Mermaid JS used. -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
 
+        /* Chart Container - Controlled height and responsive */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+            padding: 1rem;
+        }
+        
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 280px;
+            }
+        }
+
+        /* Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .interactive-card {
+            transition: all 0.3s ease;
+        }
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: #10b981;
+        }
+
+        /* Modal Visibility */
+        #contactModal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        #contactModal.hidden {
+            opacity: 0;
+            visibility: hidden;
+            display: flex;
+        }
+    </style>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: '#0f172a',    // 深度海军蓝
-                        secondary: '#10b981',  // 翡翠绿
-                        accent: '#3b82f6',     // 科技蓝
-                        base: '#f8fafc',       // 浅灰白
+                        stone: { 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4', 800: '#292524', 900: '#1c1917' },
+                        emerald: { 600: '#059669', 700: '#047857' }
                     }
                 }
             }
         }
     </script>
-    <style>
-        .custom-scroll::-webkit-scrollbar { width: 4px; }
-        .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
-        .custom-scroll::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
-        .card-shadow { box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05); }
-        .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
-        .tab-active { border-bottom: 3px solid #10b981; color: #10b981; }
-        .chart-wrapper { position: relative; width: 100%; height: 320px; }
-    </style>
 </head>
-<body class="bg-base text-slate-800 font-sans">
+<body class="bg-stone-50 text-stone-800 leading-relaxed overflow-x-hidden">
 
-    <!-- Top Navigation -->
-    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 border-b border-slate-200">
+    <!-- Chosen Palette: Stone (Premium Neutral) & Emerald (Energy/Tech) -->
+    <!-- Application Structure Plan: 
+         - A Unified Modal strategy: All CTA buttons trigger a centralized contact popup.
+         - Professional flow: Strategic Importance -> Economic Moat -> ESG Profitability -> Conversion.
+         - Removed direct phone display in footer to increase click-through interaction.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Central Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-stone-900/70 backdrop-blur-md">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden relative border border-stone-200 animate-in fade-in zoom-in duration-300">
+            <button onclick="toggleModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-600 text-2xl font-light">&times;</button>
+            <div class="bg-gradient-to-br from-emerald-600 to-teal-800 p-10 text-center text-white">
+                <div class="text-5xl mb-4">💼</div>
+                <h3 class="text-2xl font-bold">项目对接</h3>
+                <p class="text-emerald-100 text-sm mt-2 font-medium">获取完整方案报告 / 预约实地考察</p>
+            </div>
+            <div class="p-10 text-center">
+                <div class="text-stone-400 text-xs font-semibold uppercase tracking-widest mb-3">负责人直连</div>
+                <a href="tel:18709187720" class="text-3xl font-black text-stone-900 tracking-tighter hover:text-emerald-600 transition-colors">
+                    187 0918 7720
+                </a>
+                <p class="text-stone-400 text-xs mt-6 leading-relaxed">
+                    点击上方号码拨打，或通过电话搜索添加微信<br>进行深度技术交流
+                </p>
+                <button onclick="toggleModal()" class="mt-8 w-full py-3 bg-stone-100 text-stone-600 rounded-xl font-bold hover:bg-stone-200 transition-colors">
+                    返回浏览
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-stone-50/90 backdrop-blur-md border-b border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
-                <div class="flex items-center space-x-2">
-                    <div class="w-8 h-8 bg-secondary rounded flex items-center justify-center text-white font-bold">XG</div>
-                    <span class="text-xl font-bold tracking-tight text-primary">锡盟绿色智算工厂 <span class="text-secondary">2024版</span></span>
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">⚡</span>
+                    <span class="font-bold text-xl text-stone-900 tracking-tight">锡盟绿色算力枢纽</span>
                 </div>
-                <div class="hidden md:flex space-x-6 text-sm font-medium">
-                    <a href="#vision" class="hover:text-secondary transition">战略愿景</a>
-                    <a href="#advantage" class="hover:text-secondary transition">地理优势</a>
-                    <a href="#tech" class="hover:text-secondary transition">建设方案</a>
-                    <a href="#team" class="hover:text-secondary transition">专家优势</a>
-                    <a href="#impact" class="hover:text-secondary transition">效益分析</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#strategy" class="text-stone-600 hover:text-emerald-600 transition-colors font-medium">战略定位</a>
+                    <a href="#advantages" class="text-stone-600 hover:text-emerald-600 transition-colors font-medium">核心优势</a>
+                    <a href="#esg" class="text-stone-600 hover:text-emerald-600 transition-colors font-medium">碳汇价值</a>
                 </div>
-                <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow-lg hover:bg-slate-800 transition">内部呈报版</button>
+                <button onclick="toggleModal()" class="bg-emerald-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-emerald-700 transition-all shadow-sm text-sm">
+                    合作对接
+                </button>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="vision" class="pt-28 pb-20 hero-gradient text-white overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-7">
-                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-secondary/20 border border-secondary/30 text-secondary text-xs font-bold mb-6">
-                    <span>★</span>
-                    <span>深度解读锡盟投促局 2024-07 招商报告</span>
-                </div>
-                <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
-                    在锡林郭勒建设 <br/>
-                    <span class="text-secondary italic">“零碳智算大脑”</span>
-                </h1>
-                <p class="text-lg text-slate-300 mb-8 leading-relaxed max-w-2xl">
-                    将锡林郭勒盟丰富的风、光、煤电资源通过**算力路由**直接转化为高价值的 AI 推理与训练服务。依托字节跳动级别的工程经验，打造国家“东数西算”北方枢纽的关键支点。
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <div class="px-6 py-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur">
-                        <span class="block text-2xl font-bold text-secondary">1000P</span>
-                        <span class="text-xs text-slate-400">一期算力规模</span>
-                    </div>
-                    <div class="px-6 py-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur">
-                        <span class="block text-2xl font-bold text-secondary">0.25元</span>
-                        <span class="text-xs text-slate-400">目标结算电价</span>
-                    </div>
-                    <div class="px-6 py-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur">
-                        <span class="block text-2xl font-bold text-secondary">95%</span>
-                        <span class="text-xs text-slate-400">绿电直供比例</span>
-                    </div>
-                </div>
-            </div>
-            <div class="lg:col-span-5 bg-white/5 rounded-3xl p-6 border border-white/10">
-                <h3 class="text-lg font-bold mb-4 flex items-center">
-                    <span class="w-2 h-6 bg-secondary mr-3"></span> 核心汇报思路
-                </h3>
-                <div class="space-y-4 text-sm text-slate-300">
-                    <div class="p-3 bg-white/5 rounded-lg border-l-4 border-accent">
-                        <strong>政策端：</strong> 完美匹配内蒙古作为“国家算力枢纽节点”的战略定位，响应锡盟“招大引强”号召。
-                    </div>
-                    <div class="p-3 bg-white/5 rounded-lg border-l-4 border-secondary">
-                        <strong>资源端：</strong> 解决新能源“弃风弃光”痛点，通过算力实现能源的就地高增值消纳。
-                    </div>
-                    <div class="p-3 bg-white/5 rounded-lg border-l-4 border-white/30">
-                        <strong>人才端：</strong> 发挥本人字节跳动高研背景，牵引大厂上下游生态链入驻锡盟。
-                    </div>
-                </div>
-            </div>
+    <header class="pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center fade-in">
+        <div class="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-6 tracking-widest border border-emerald-200">
+            2026 市场准入执行方案
         </div>
-    </section>
-
-    <!-- Geographic Edge Deep Dive -->
-    <section id="advantage" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                <div class="lg:col-span-1">
-                    <h2 class="text-3xl font-bold text-primary mb-6">地理优势深度分析</h2>
-                    <p class="text-slate-600 mb-8 leading-relaxed">
-                        基于锡盟投促局提供的官方数据，我们对**锡林浩特市**及**乌拉盖地区**进行了多维建模。结论显示：锡盟是目前全国范围内，算力投资性价比最高的区域之一。
-                    </p>
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                            <h4 class="font-bold text-primary mb-1">天然空调区</h4>
-                            <p class="text-xs text-slate-500">年均气温 2.1℃，全年有 10 个月可使用自然风冷，散热成本较南方节点降低 75%。</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                            <h4 class="font-bold text-primary mb-1">绿电核心区</h4>
-                            <p class="text-xs text-slate-500">位于蒙东电力外送通道起点，绿电资源丰富，且具备“网荷互动”政策试验条件。</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                            <h4 class="font-bold text-primary mb-1">进京“低时延”圈</h4>
-                            <p class="text-xs text-slate-500">距离北京约 600 公里，通过直连光缆可将端到端延迟控制在 5-8ms，承接 AIGC 推理。 </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:col-span-2">
-                    <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200">
-                        <div class="flex justify-between items-center mb-6">
-                            <h4 class="font-bold text-slate-700">全国主要算力枢纽节点成本对比指数</h4>
-                            <span class="text-[10px] text-slate-400 font-mono">DATA SOURCE: 2024 INDUSTRY REPORT</span>
-                        </div>
-                        <div class="chart-wrapper">
-                            <canvas id="costComparisonChart"></canvas>
-                        </div>
-                        <p class="mt-4 text-xs text-center text-slate-400 italic">※ 指数越低代表单位算力成本越具备全球竞争力</p>
-                    </div>
-                </div>
-            </div>
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-black text-stone-900 tracking-tighter mb-8 leading-[1.1]">
+            从电力出口向 <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-emerald-400">高净值算力</span> 跃迁
+        </h1>
+        <p class="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-stone-500 mb-12 leading-relaxed">
+            依托“源网荷储一体化”政策，锡林郭勒盟正升级为京津冀AI大模型的<strong class="text-stone-800 font-bold">“逻辑进攻中心”</strong>。在这里，算力不仅是技术，更是绿色能源的最佳载体。
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <button onclick="toggleModal()" class="bg-stone-900 text-white px-10 py-4 rounded-full font-bold hover:bg-stone-800 transition-all hover:scale-105 shadow-2xl">
+                获取完整可行性方案
+            </button>
+            <button onclick="toggleModal()" class="bg-white text-emerald-700 border-2 border-emerald-600 px-10 py-4 rounded-full font-bold hover:bg-emerald-50 transition-all hover:scale-105">
+                预约实地考察
+            </button>
         </div>
-    </section>
+    </header>
 
-    <!-- The Technical Solution: ByteDance Standard -->
-    <section id="tech" class="py-20 bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">智算工厂：全栈式建设方案</h2>
-                <p class="text-slate-400">将字节跳动大规模集群运维经验转化为标准生产力</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Tech Card 1 -->
-                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-secondary transition group">
-                    <div class="w-12 h-12 rounded-lg bg-secondary/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">⚡</div>
-                    <h4 class="text-lg font-bold mb-2">微网能源管理</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">独创“算力负载动态感知算法”，根据风光电出力曲线实时调整训练任务优先级，实现 100% 绿电优先。</p>
-                </div>
-                <!-- Tech Card 2 -->
-                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-secondary transition group">
-                    <div class="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">🧊</div>
-                    <h4 class="text-lg font-bold mb-2">相变浸没液冷</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">针对高密度 GPU 机柜采用非导电液体直接浸没散热，彻底取消机房空调，目标 PUE 压降至 1.05。</p>
-                </div>
-                <!-- Tech Card 3 -->
-                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-secondary transition group">
-                    <div class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">🧠</div>
-                    <h4 class="text-lg font-bold mb-2">异构算力调度</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">自研调度系统，支持国产算力芯片与国际主流芯片混部，通过算力虚拟化提供灵活的切片租赁。</p>
-                </div>
-                <!-- Tech Card 4 -->
-                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-secondary transition group">
-                    <div class="w-12 h-12 rounded-lg bg-yellow-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">🛡️</div>
-                    <h4 class="text-lg font-bold mb-2">多云安全接入</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">依托大厂级别的安全隔离技术，确保金融、政府等敏感数据的计算过程全链路加密合规。</p>
-                </div>
-            </div>
-
-            <!-- Strategy Integration Chart -->
-            <div class="mt-16 p-8 bg-white/5 rounded-3xl border border-white/10">
-                <h4 class="text-xl font-bold mb-8 flex items-center">
-                    <span class="mr-4">📊</span> 24小时能源负载匹配模型 (模拟运行数据)
-                </h4>
-                <div class="chart-wrapper">
-                    <canvas id="energyBalanceChart"></canvas>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Personal Advantage: The Bridge between AI & Government -->
-    <section id="team" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="bg-primary rounded-[3rem] overflow-hidden flex flex-col lg:flex-row items-stretch shadow-2xl">
-                <div class="lg:w-1/2 p-10 lg:p-16 flex flex-col justify-center text-white">
-                    <div class="inline-block px-4 py-1 rounded-full bg-secondary text-white text-xs font-bold mb-6">发起人：高级研发专家</div>
-                    <h3 class="text-3xl font-bold mb-6 leading-tight">字节跳动 7 年沉淀，<br/>赋能锡盟数字跃迁</h3>
-                    <div class="space-y-6">
-                        <div class="flex items-start">
-                            <span class="text-2xl mr-4">🚀</span>
-                            <div>
-                                <h5 class="font-bold">实战背景</h5>
-                                <p class="text-sm text-slate-400">作为字节跳动核心研发，主导过 TB 级流量的分布式调度系统，对 AI 大模型（豆包、火山引擎）底层算力架构有深刻洞察。</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="text-2xl mr-4">🎓</span>
-                            <div>
-                                <h5 class="font-bold">学术高度</h5>
-                                <p class="text-sm text-slate-400">知名大学计算机硕士背景，精通并行计算与大规模网络协议，确保项目的技术前瞻性与落地科学性。</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="text-2xl mr-4">🌐</span>
-                            <div>
-                                <h5 class="font-bold">产业纽带</h5>
-                                <p class="text-sm text-slate-400">能够直接对接北京 AIGC 独角兽企业、科研机构的真实算力缺口，实现“项目落地即满产”。</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:w-1/2 bg-slate-100 p-10 lg:p-16 relative">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-bl-full"></div>
-                    <h4 class="text-2xl font-bold text-primary mb-6">我们的“降维”竞争力</h4>
-                    <table class="w-full text-left text-sm">
-                        <thead class="text-slate-500 border-b border-slate-200">
-                            <tr>
-                                <th class="pb-2 font-medium">维度</th>
-                                <th class="pb-2 font-medium">传统运营商</th>
-                                <th class="pb-2 font-medium text-secondary">智算工厂 (本项目)</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 text-slate-700">
-                            <tr>
-                                <td class="py-4 font-bold">商业逻辑</td>
-                                <td class="py-4">收租金 (卖空间)</td>
-                                <td class="py-4 text-secondary">收服务费 (卖算力)</td>
-                            </tr>
-                            <tr>
-                                <td class="py-4 font-bold">能源利用</td>
-                                <td class="py-4">电网统购</td>
-                                <td class="py-4 text-secondary">源网荷储微电网</td>
-                            </tr>
-                            <tr>
-                                <td class="py-4 font-bold">运维水平</td>
-                                <td class="py-4">人工巡检</td>
-                                <td class="py-4 text-secondary">大厂级 AIOps 自动化</td>
-                            </tr>
-                            <tr>
-                                <td class="py-4 font-bold">客户来源</td>
-                                <td class="py-4">等待上门</td>
-                                <td class="py-4 text-secondary">生态链企业自带流量</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Socio-Economic Impact -->
-    <section id="impact" class="py-20 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-primary mb-4">社会与经济效益分析</h2>
-                <p class="text-slate-600">从资源输出型经济转向高附加值数字产业</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-                    <div class="text-4xl font-black text-secondary mb-2">12.5亿</div>
-                    <div class="text-sm font-bold text-primary mb-2">预计年直接产值</div>
-                    <p class="text-xs text-slate-500">一期 1000P 算力满载运行，租赁及增值服务收入预测。</p>
-                </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-                    <div class="text-4xl font-black text-accent mb-2">8500万</div>
-                    <div class="text-sm font-bold text-primary mb-2">年纳税额预测</div>
-                    <p class="text-xs text-slate-500">直接贡献增值税及所得税，助推地方财政收入结构优化。</p>
-                </div>
-                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-                    <div class="text-4xl font-black text-primary mb-2">300+</div>
-                    <div class="text-sm font-bold text-primary mb-2">高层次人才回流</div>
-                    <p class="text-xs text-slate-500">吸引北上广深高研、运维、AI数据标注人才入驻锡盟。</p>
-                </div>
-            </div>
-
-            <!-- Roadmap -->
-            <div class="relative p-10 bg-primary rounded-3xl text-white">
-                <h4 class="text-xl font-bold mb-10 text-center">分阶段落地路径</h4>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="relative pl-6 border-l-2 border-secondary/30">
-                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-secondary rounded-full"></div>
-                        <h5 class="font-bold text-secondary mb-2">2024.Q4 - 筹备启动期</h5>
-                        <p class="text-xs text-slate-400">完成发改委立项、能评报告，锁定绿电指标与土地。组建技术攻坚组。</p>
-                    </div>
-                    <div class="relative pl-6 border-l-2 border-secondary/30">
-                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-slate-500 rounded-full"></div>
-                        <h5 class="font-bold text-slate-300 mb-2">2025.H1 - 一期建设期</h5>
-                        <p class="text-xs text-slate-400">机房主体建设及 500P 算力上架。完成锡-京光纤直连专线贯通。</p>
-                    </div>
-                    <div class="relative pl-6 border-l-2 border-secondary/30">
-                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-slate-500 rounded-full"></div>
-                        <h5 class="font-bold text-slate-300 mb-2">2025.Q4 - 运营扩张期</h5>
-                        <p class="text-xs text-slate-400">算力扩容至 1000P，引入 10 家以上 AI 独角兽企业算法训练任务。</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Conclusion CTA -->
-    <section class="py-20 bg-white border-t border-slate-200">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <h2 class="text-3xl font-bold text-primary mb-6">致锡林郭勒盟领导的一封信</h2>
-            <div class="p-8 bg-slate-50 rounded-2xl text-left text-slate-700 leading-relaxed mb-10 border-l-8 border-secondary">
-                <p class="mb-4">尊敬的领导：</p>
-                <p class="mb-4 text-sm">
-                    我是来自字节跳动的高级研发工程师。作为一名在外奋斗多年的内蒙古学子，我深刻感受到“数据即石油、算力即国力”的时代趋势。锡盟不仅仅有辽阔的草原和丰富的矿产，更有支撑未来 AI 时代的能源核心。
-                </p>
-                <p class="text-sm">
-                    通过本项目，我希望能将我在全球领先互联网公司积累的底层技术与家乡的资源优势完美结合。我们不只是在建一栋装满机器的房子，而是在为家乡种下一颗**数字经济的参天大树**。诚请各位领导考察、支持。
+    <!-- Section: Strategy -->
+    <section id="strategy" class="py-20 bg-white border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-black text-stone-900 mb-4 tracking-tight">资源增值最大化</h2>
+                <p class="max-w-2xl mx-auto text-stone-500 text-lg">
+                    传统的能源基地仅能获得微薄的输电溢价。本方案旨在将锡盟从简陋的“发电厂”升级为高附加值的算力服务中心。
                 </p>
             </div>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <button class="bg-primary text-white px-10 py-4 rounded-xl font-bold hover:bg-slate-800 transition shadow-xl">呈请批示 (打印版)</button>
-                <button class="bg-secondary text-white px-10 py-4 rounded-xl font-bold hover:bg-emerald-600 transition shadow-xl">获取详细技术附件</button>
+            <div class="grid md:grid-cols-2 gap-10 fade-in">
+                <div class="interactive-card bg-stone-50 p-10 rounded-3xl border border-stone-200">
+                    <div class="text-5xl mb-6 grayscale">🏭</div>
+                    <h3 class="text-2xl font-bold mb-4 text-stone-400 line-through">传统模式：资源输出</h3>
+                    <p class="text-stone-500 leading-relaxed">长期以电力原煤外送为主，资源价值被高昂的“过网费”和“跨省损耗”大幅稀释。</p>
+                </div>
+                <div class="interactive-card bg-emerald-50 p-10 rounded-3xl border border-emerald-200">
+                    <div class="text-5xl mb-6">💻</div>
+                    <h3 class="text-2xl font-bold mb-4 text-emerald-900">创新模式：就地消纳</h3>
+                    <p class="text-emerald-800 leading-relaxed">利用“直供电”合规环境，将弃风弃光直接转化为AI算力，实现能源主权与算力主权的合一。</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <footer class="py-12 bg-slate-900 text-slate-500 text-center text-xs">
-        <p>保密等级：高 | 仅供锡林郭勒盟内部审阅 | 基于 2024 年 Q3 行业模型编制</p>
-        <p class="mt-2 tracking-widest">DIGITAL XILINGOL AI COMPUTING GROUP</p>
+    <!-- Section: Advantages -->
+    <section id="advantages" class="py-20 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-4xl font-black text-stone-900 mb-4 tracking-tight">实战物理优势：极简与极大</h2>
+                <p class="max-w-2xl mx-auto text-stone-500">
+                    物理条件的“极简”冷却方案与数学运算能力的“极大”释放。
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-10 fade-in">
+                <button onclick="switchTab('pue')" id="tab-pue" class="px-8 py-3 rounded-full font-bold transition-all bg-emerald-600 text-white shadow-lg">
+                    PUE 效率对标
+                </button>
+                <button onclick="switchTab('cost')" id="tab-cost" class="px-8 py-3 rounded-full font-bold transition-all bg-white text-stone-500 border border-stone-200">
+                    制冷成本下降
+                </button>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-stone-200 fade-in">
+                <div id="view-pue" class="block">
+                    <h4 class="text-center text-stone-400 text-sm font-bold uppercase tracking-widest mb-4">电源使用效率 (数值越低代表越节能)</h4>
+                    <div class="chart-container">
+                        <canvas id="pueChart"></canvas>
+                    </div>
+                </div>
+                <div id="view-cost" class="hidden">
+                    <h4 class="text-center text-stone-400 text-sm font-bold uppercase tracking-widest mb-4">制冷侧电力消耗减少比例</h4>
+                    <div class="chart-container">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: ESG -->
+    <section id="esg" class="py-24 bg-stone-900 text-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-black text-white mb-4 tracking-tight">不可估量的碳汇价值</h2>
+                <p class="max-w-2xl mx-auto text-stone-400 text-lg">
+                    绿电算力不仅是合规，更是纯利润的来源。在2026年碳交易市场中具有极高流动性。
+                </p>
+            </div>
+            <div class="grid lg:grid-cols-5 gap-10 fade-in">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-stone-800 p-8 rounded-2xl border border-stone-700">
+                        <div class="text-emerald-400 font-bold text-xs uppercase tracking-tighter mb-2">CCER 收益转化</div>
+                        <div class="text-4xl font-black text-white">¥ 2,500万</div>
+                        <div class="text-stone-500 text-sm mt-1">年增加纯利润预期</div>
+                    </div>
+                    <div class="bg-stone-800 p-8 rounded-2xl border border-stone-700">
+                        <div class="text-emerald-400 font-bold text-xs uppercase tracking-tighter mb-2">国际绿证 I-REC</div>
+                        <div class="text-4xl font-black text-white">+15%</div>
+                        <div class="text-stone-500 text-sm mt-1">租金溢价及金融支持</div>
+                    </div>
+                </div>
+                <div class="lg:col-span-3 bg-stone-800 p-8 rounded-2xl border border-stone-700">
+                    <div class="chart-container">
+                        <canvas id="carbonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <footer id="contact" class="bg-stone-100 py-24 border-t border-stone-200">
+        <div class="max-w-5xl mx-auto px-4 text-center fade-in">
+            <h2 class="text-4xl font-black text-stone-900 mb-8 tracking-tighter">抢占 2026 AI 推理成本洼地</h2>
+            <p class="text-xl text-stone-500 mb-16 max-w-2xl mx-auto leading-relaxed">
+                锡盟“源网荷储”政策窗口期已开启。点击下方功能块，立即开启您的零碳算力部署与深度考察。
+            </p>
+            
+            <div class="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <button onclick="toggleModal()" class="group bg-white p-12 rounded-[2.5rem] border-2 border-stone-200 hover:border-emerald-500 transition-all text-center shadow-sm hover:shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="text-5xl mb-6 group-hover:scale-110 transition-transform">📂</div>
+                    <div class="font-black text-2xl mb-2 text-stone-900">获取完整方案</div>
+                    <div class="text-stone-400 text-sm font-medium">包含PDF报告、PPT与数据底座</div>
+                </button>
+                <button onclick="toggleModal()" class="group bg-white p-12 rounded-[2.5rem] border-2 border-stone-200 hover:border-emerald-500 transition-all text-center shadow-sm hover:shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="text-5xl mb-6 group-hover:scale-110 transition-transform">📍</div>
+                    <div class="font-black text-2xl mb-2 text-stone-900">预约实地考察</div>
+                    <div class="text-stone-400 text-sm font-medium">亲临源网荷储一体化工程现场</div>
+                </button>
+            </div>
+
+            <p class="mt-20 text-stone-400 text-xs font-bold uppercase tracking-widest opacity-50">
+                XILINGOL GREEN COMPUTING HUB | MARCH 2026
+            </p>
+        </div>
     </footer>
 
-    <!-- JS Logic -->
     <script>
+        // Modal Control
+        function toggleModal() {
+            const modal = document.getElementById('contactModal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            const btnPue = document.getElementById('tab-pue');
+            const btnCost = document.getElementById('tab-cost');
+            const active = ['bg-emerald-600', 'text-white', 'shadow-lg'];
+            const inactive = ['bg-white', 'text-stone-500', 'border', 'border-stone-200'];
+            
+            if (tabId === 'pue') {
+                btnPue.classList.remove(...inactive); btnPue.classList.add(...active);
+                btnCost.classList.remove(...active); btnCost.classList.add(...inactive);
+                document.getElementById('view-pue').classList.remove('hidden');
+                document.getElementById('view-cost').classList.add('hidden');
+            } else {
+                btnCost.classList.remove(...inactive); btnCost.classList.add(...active);
+                btnPue.classList.remove(...active); btnPue.classList.add(...inactive);
+                document.getElementById('view-cost').classList.remove('hidden');
+                document.getElementById('view-pue').classList.add('hidden');
+            }
+        }
+
+        // Charts Initialization
         document.addEventListener('DOMContentLoaded', function() {
-            // Chart 1: Cost Comparison (Horizontal Bar)
-            const ctxCost = document.getElementById('costComparisonChart').getContext('2d');
-            new Chart(ctxCost, {
+            const commonOpts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } };
+
+            // PUE Chart
+            new Chart(document.getElementById('pueChart'), {
                 type: 'bar',
                 data: {
-                    labels: ['北京 (东部核心)', '上海 (东部核心)', '贵州 (西部枢纽)', '呼和浩特 (内蒙节点)', '锡林郭勒 (本项目)'],
-                    datasets: [{
-                        label: '单位算力综合成本指数',
-                        data: [100, 105, 68, 62, 45],
-                        backgroundColor: [
-                            '#e2e8f0', '#e2e8f0', '#94a3b8', '#64748b', '#10b981'
-                        ],
-                        borderRadius: 8,
-                        barThickness: 24
+                    labels: ['南方传统IDC', '北京周边IDC', '锡盟枢纽 (目标)'],
+                    datasets: [{ 
+                        label: 'PUE 设计值', 
+                        data: [1.50, 1.35, 1.12], 
+                        backgroundColor: ['#d6d3d1', '#78716c', '#10b981'],
+                        borderRadius: 8
                     }]
                 },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { beginAtZero: true, grid: { display: false } },
-                        y: { grid: { display: false } }
-                    }
-                }
+                options: commonOpts
             });
 
-            // Chart 2: Energy & Load Balance (Line/Area)
-            const ctxEnergy = document.getElementById('energyBalanceChart').getContext('2d');
-            new Chart(ctxEnergy, {
-                type: 'line',
+            // Cost Chart
+            new Chart(document.getElementById('costChart'), {
+                type: 'doughnut',
                 data: {
-                    labels: ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'],
+                    labels: ['节省冷却能耗', '必要冷却开支'],
+                    datasets: [{ 
+                        data: [80, 20], 
+                        backgroundColor: ['#10b981', '#e7e5e4'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { ...commonOpts, cutout: '75%' }
+            });
+
+            // Carbon Value Chart
+            new Chart(document.getElementById('carbonChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['常规算力服务', '锡盟绿电算力枢纽'],
                     datasets: [
-                        {
-                            label: '绿电出力 (风+光)',
-                            data: [65, 75, 40, 85, 95, 90, 55, 60],
-                            borderColor: '#10b981',
-                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                            fill: true,
-                            tension: 0.4
-                        },
-                        {
-                            label: '算力工厂动态负载',
-                            data: [60, 70, 45, 80, 92, 88, 58, 62],
-                            borderColor: '#3b82f6',
-                            borderDash: [5, 5],
-                            pointStyle: 'circle',
-                            tension: 0.4
-                        }
+                        { label: '基础收益', data: [100, 100], backgroundColor: '#57534e' },
+                        { label: 'ESG 品牌溢价', data: [0, 15], backgroundColor: '#34d399' },
+                        { label: '碳汇资产利润', data: [0, 25], backgroundColor: '#059669' }
                     ]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { labels: { color: '#94a3b8' } },
-                        tooltip: { mode: 'index', intersect: false }
+                options: { 
+                    ...commonOpts, 
+                    scales: { 
+                        x: { stacked: true, ticks: { color: '#a8a29e' } }, 
+                        y: { stacked: true, display: false } 
                     },
-                    scales: {
-                        y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,0.05)' } },
-                        x: { ticks: { color: '#64748b' }, grid: { display: false } }
-                    }
+                    plugins: { legend: { labels: { color: '#d6d3d1' } } }
                 }
             });
-        });
 
-        // Simple Smooth Scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
+            // Scroll Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
         });
     </script>
 </body>
